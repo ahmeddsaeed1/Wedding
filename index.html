@@ -61,7 +61,6 @@ input,textarea{font:16px Tajawal,sans-serif;width:100%;padding:14px;border-radiu
 <p id="status" role="status"></p></section>
 </main>
 <script>
-const SCRIPT_URL="";
 const $=id=>document.getElementById(id);
 $('seal').onclick=()=>$('cover').classList.add('open');
 for(let i=0;i<11;i++){const b=document.createElement('b');b.style.marginTop=8+Math.sin(i/10*Math.PI)*34+'px';b.style.animationDelay=i*.23+'s';$('lights').append(b)}
@@ -75,10 +74,11 @@ document.fonts.ready.then(vine);addEventListener('resize',vine);
 const T=Date.parse('2027-01-06T19:00:00+02:00');
 function tick(){const x=Math.max(0,Math.floor((T-Date.now())/1000));for(const[i,v]of[['d',x/86400],['h',x%86400/3600],['m',x%3600/60],['s',x%60]])$(i).textContent=Math.floor(v)}
 tick();setInterval(tick,1000);
-$('f').onsubmit=async e=>{e.preventDefault();const say=t=>$('status').textContent=t;
-if(!SCRIPT_URL)return say('استقبال الردود لسه متفعلش');
+const SB='https://lgtsztxqgmjygzxxctnu.supabase.co/rest/v1/rsvps',KEY='sb_publishable_ftw43GpzsbgAdAe0OfkdGg_L0-C3_CY';
+$('f').onsubmit=async e=>{e.preventDefault();const d=new FormData($('f')),say=t=>$('status').textContent=t;
 $('send').disabled=true;say('بنبعت...');
-try{const r=await fetch(SCRIPT_URL,{method:'POST',body:new URLSearchParams(new FormData($('f')))});if(await r.text()!=='ok')throw 0;$('f').reset();say('ردك وصل، شكرًا من قلبنا 🤍')}
+try{const r=await fetch(SB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:d.get('name').trim(),attending:d.get('rsvp')==='هيحضر',message:d.get('msg').trim()||null})});
+if(!r.ok)throw 0;$('f').reset();say('ردك وصل، شكرًا من قلبنا')}
 catch{say('ردك موصلش، جرّب تاني')}
 $('send').disabled=false};
 </script></body></html>
